@@ -10,8 +10,8 @@ function SearchHit(props: SearchHitProps) {
     return (
         <ListItem>
             <ListItemText
-                primary={props.doc_id}
-                secondary={`Score: ${props.score}`}
+                primary={`${props.text.substring(0, 50)}...`}
+                secondary={`Score: ${props.score.toFixed(4)}`}
                 onClick={() => alert(props.text)}
             />
         </ListItem>
