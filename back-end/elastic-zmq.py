@@ -23,8 +23,7 @@ es = Elasticsearch(
 def search(index, shared_docs, shared_scores, query, limit=100):
     #results = dbs[lang].search(query).limit(100).to_list()
     search = Search(using=es, index=index) \
-        .params(size=100) \
-        .query(Match('text', query))
+        .query(Match('text', query, size=limit))
     
     rank = 0
     for hit in search:
@@ -114,11 +113,11 @@ if __name__ == '__main__':
 
         elif message.get('type', None) == 'search':
             message = message.get('payload', None)
-            if 'language' not in message:
-                reply(f'language missing')
+            if 'index' not in message:
+                reply(f'index missing')
                 continue
-            if message['language'] not in index_names:
-                reply(f'bad search language {message["language"]}')
+            if message['index'] not in index_names:
+                reply(f'bad search index {message["index"]}')
                 continue
 
             query_list = openai_worker(azure_client, message['question'])
@@ -127,7 +126,7 @@ if __name__ == '__main__':
             scores = {}
             for query in query_list:
                 print(f'Search: "{query}"')
-                search(message['language'], docs, scores, query)
+                search(message['index'], docs, scores, query)
     
             sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
             results = { 'docs': {id: doc for id, doc in docs.items()}, 'scores': sorted_scores }
