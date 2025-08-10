@@ -4,3 +4,4 @@ openai==1.99.6
 pyzmq==27.0.1
 cryptography==45.0.6
 flask_login==0.6.3
+webargs==8.7.0

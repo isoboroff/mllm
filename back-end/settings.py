@@ -4,7 +4,7 @@ from pathlib import Path
 LOGLEVEL='INFO'
 
 # State directory
-STATE_DIR=Path('relevance')
+SAVE=Path('relevance')
 
 ELASTIC_HOST = 'localhost'
 ELASTIC_PORT = 9200
