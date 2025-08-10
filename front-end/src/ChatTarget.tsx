@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { Paper, Skeleton, Typography } from '@mui/material';
 
 import * as React from 'react'

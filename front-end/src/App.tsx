@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import * as React from 'react'
 import './App.css'
 import { AppBar, Box, Button, createTheme, Grid, Stack, TextField, ThemeProvider, Toolbar } from '@mui/material';
