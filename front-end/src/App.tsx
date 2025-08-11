@@ -17,26 +17,40 @@ import ChatTarget from "./ChatTarget";
 export const Actions = Object.freeze({
   SET_QUESTION: "SET_QUESTION",
   SET_RESPONSE: "SET_RESPONSE",
+  SET_SAVED: "SET_SAVED",
 });
 
 export type State = {
   question: string;
-  box1_response: string;
+  responses: string[];
+  saved: boolean;
 };
 
 function createInitialState(): State {
   return {
     question: "",
-    box1_response: "",
+    responses: [],
+    saved: false,
   };
 }
 
 function reducer(state: any, action: any): State {
   switch (action.type) {
     case Actions.SET_QUESTION:
-      return { ...state, question: action.payload };
+      return {
+        ...state,
+        question: action.payload,
+        responses: [],
+        saved: false,
+      };
     case Actions.SET_RESPONSE:
-      return { ...state, box1_response: action.payload };
+      return {
+        ...state,
+        responses: [...state.responses, action.payload],
+        saved: false,
+      };
+    case Actions.SET_SAVED:
+      return { ...state, saved: action.payload };
     default:
       return state;
   }
@@ -67,6 +81,33 @@ function App() {
     dispatch({ type: Actions.SET_QUESTION, payload: Question });
   };
 
+  const save_question = () => {
+    fetch("save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question: state.question,
+        responses: state.responses,
+      }),
+    })
+      .then((response) => {
+        if (!response.ok)
+          throw new Error(`Response status: ${response.status}`);
+        dispatch({ type: Actions.SET_SAVED, payload: true });
+      })
+      .catch((error) => {
+        console.error("Error fetching data:", error);
+      });
+  };
+
+  const get_random_question = () => {
+    fetch("random_question")
+      .then((response) => response.text())
+      .then((text) => {
+        setQuestion(text);
+      });
+  };
+
   return (
     <AppDispatch.Provider value={dispatch}>
       <AppState.Provider value={state}>
@@ -90,18 +131,40 @@ function App() {
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
                     >
                       <Stack sx={{ height: "100%", overflow: "hidden" }}>
-                        <Button
-                          variant="outlined"
-                          sx={{ width: "100%" }}
-                          onClick={() => sendQuestion()}
-                        >
-                          Send!
-                        </Button>
+                        <Stack direction="row">
+                          <Button
+                            variant="outlined"
+                            sx={{ width: "34%" }}
+                            onClick={() => sendQuestion()}
+                          >
+                            Send!
+                          </Button>
+                          <Button
+                            variant="outlined"
+                            sx={{ width: "33%" }}
+                            disabled={
+                              state.saved ||
+                              state.question.length === 0 ||
+                              state.responses.length !== 3
+                            }
+                            onClick={() => save_question()}
+                          >
+                            Save
+                          </Button>
+                          <Button
+                            variant="outlined"
+                            sx={{ width: "33%" }}
+                            onClick={() => get_random_question()}
+                          >
+                            Random
+                          </Button>
+                        </Stack>
                         <TextField
                           fullWidth
                           multiline
                           variant="filled"
                           placeholder="Type your question here."
+                          value={Question}
                           sx={{
                             "& .MuiInputBase-root": {
                               height: "100%",
@@ -120,7 +183,7 @@ function App() {
                     <Box
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
                     >
-                      <ChatTarget label="GPT5-nano" endpoint="/gpt5nano" />
+                      <ChatTarget label="GPT5-nano" endpoint="gpt4o" />
                     </Box>
                   </Stack>
                 </Grid>
@@ -129,12 +192,12 @@ function App() {
                     <Box
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
                     >
-                      <ChatTarget label="Phi4" endpoint="/phi4" />
+                      <ChatTarget label="Phi4" endpoint="gpt4o" />
                     </Box>
                     <Box
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
                     >
-                      <ChatTarget label="gpt4o" endpoint="/gpt4o" />
+                      <ChatTarget label="gpt4o" endpoint="gpt4o" />
                     </Box>
                   </Stack>
                 </Grid>
