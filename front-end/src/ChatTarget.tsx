@@ -28,7 +28,10 @@ function ChatTarget(props: ChatTargetProps) {
     })
       .then((response) => response.json())
       .then((data) => {
-        dispatch({ type: Actions.SET_RESPONSE, payload: data });
+        dispatch({
+          type: Actions.SET_RESPONSE,
+          payload: { source: props.endpoint, response: data },
+        });
         setResponse(data);
       })
       .catch((error) => {
@@ -37,7 +40,7 @@ function ChatTarget(props: ChatTargetProps) {
   };
 
   React.useEffect(() => {
-    if (state != null && state.question != null) {
+    if (state != null && state.question != null && state.question.length > 0) {
       send(state.question);
     }
   }, [state && state.question]);
