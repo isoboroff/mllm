@@ -1,7 +1,8 @@
 from pathlib import Path
 
 # Logging
-LOGLEVEL='INFO'
+LOGLEVEL='DEBUG'
+DEBUG=True
 
 # State directory
 SAVE=Path('relevance')
