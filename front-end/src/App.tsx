@@ -183,7 +183,7 @@ function App() {
                     <Box
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
                     >
-                      <ChatTarget label="GPT5-nano" endpoint="gpt4o" />
+                      <ChatTarget label="GPT5-nano" endpoint="gpt5nano" />
                     </Box>
                   </Stack>
                 </Grid>
@@ -192,7 +192,7 @@ function App() {
                     <Box
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
                     >
-                      <ChatTarget label="Phi4" endpoint="gpt4o" />
+                      <ChatTarget label="Phi4" endpoint="phi4" />
                     </Box>
                     <Box
                       sx={{ p: 1, width: "100%", flex: 1, overflow: "hidden" }}
